@@ -1585,6 +1585,7 @@ body{background:radial-gradient(ellipse at 50% 10%,#273b32 0,#111c1a 48%,#080d0c
         async function ensureUserDoc(uid, email) {
             const ref = db.collection('users').doc(uid);
             if (!(await ref.get()).exists) await ref.set({
+                uid,
                 email,
                 globalId: email.split('@')[0],
                 displayName: email.split('@')[0],
